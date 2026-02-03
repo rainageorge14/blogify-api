@@ -1,12 +1,8 @@
-const express = require('express');
-
-// Create router instance
+const express = require("express");
 const router = express.Router();
 
-// GET /api/v1/posts
-router.get('/', (req, res) => {
-  res.send('Fetching all blog posts...');
-});
+const { getAllPosts } = require("../controllers/posts.controller");
 
-// Export router
+router.get("/", getAllPosts);
+
 module.exports = router;
