@@ -1,10 +1,35 @@
 const getAllPosts = (req, res) => {
-  res.json({
+  const { sortBy } = req.query;
+
+  let posts = [
+    { id: 2, title: 'My Second Post', date: '2023-10-26' },
+    { id: 1, title: 'My First Post', date: '2023-10-25' }
+  ];
+
+  if (sortBy === 'date') {
+    posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+  }
+
+  res.status(200).json({
     success: true,
-    message: "All posts fetched successfully"
+    data: {
+      posts: posts
+    }
+  });
+};
+
+const getPostById = (req, res) => {
+  const { id } = req.params;
+
+  res.status(200).json({
+    success: true,
+    data: {
+      postId: id
+    }
   });
 };
 
 module.exports = {
-  getAllPosts
+  getAllPosts,
+  getPostById
 };

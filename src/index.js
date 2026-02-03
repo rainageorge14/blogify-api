@@ -1,22 +1,32 @@
+// src/index.js
+
 const express = require('express');
 const app = express();
 const PORT = 3000;
 
-// Import post router
-const postRouter = require('./routes/posts.routes');
-
+// Middleware
 app.use(express.json());
 
-// Root route
+// ✅ IMPORT ROUTES
+const postRoutes = require('./routes/posts.routes');
+
+// Base route
 app.get('/', (req, res) => {
-  res.send('Welcome to the Blogify API!');
+  res.send('Welcome!');
 });
 
-// Mount post router
-app.use('/api/v1/posts', postRouter);
+// Test route
+app.post('/api/v1/test', (req, res) => {
+  console.log('Request Body Received:', req.body);
+  res.status(200).json({
+    message: 'Data received successfully!',
+    yourData: req.body
+  });
+});
+
+// ✅ MOUNT ROUTES
+app.use('/api/v1', postRoutes);
 
 app.listen(PORT, () => {
-  console.log(`Server is running on port ${PORT}`);
+  console.log(`Server is running at http://localhost:${PORT}/`);
 });
-
-module.exports = app;
