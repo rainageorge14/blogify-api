@@ -1,18 +1,22 @@
 const express = require('express');
-
 const app = express();
+const PORT = 3000;
+
+// Import post router
+const postRouter = require('./routes/posts.routes');
+
 app.use(express.json());
 
+// Root route
 app.get('/', (req, res) => {
-	res.json({ status: 'ok', message: 'Blogify API running' });
+  res.send('Welcome to the Blogify API!');
 });
 
-app.get('/posts', (req, res) => {
-	res.json({ posts: [ { id: 1, title: 'Hello World', body: 'This is a sample post.' } ] });
-});
+// Mount post router
+app.use('/api/v1/posts', postRouter);
 
-const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-	// eslint-disable-next-line no-console
-	console.log(`Blogify API listening on port ${PORT}`);
+  console.log(`Server is running on port ${PORT}`);
 });
+
+module.exports = app;
