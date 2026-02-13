@@ -1,35 +1,58 @@
-const getAllPosts = (req, res) => {
-  const { sortBy } = req.query;
-
-  let posts = [
-    { id: 2, title: 'My Second Post', date: '2023-10-26' },
-    { id: 1, title: 'My First Post', date: '2023-10-25' }
-  ];
-
-  if (sortBy === 'date') {
-    posts.sort((a, b) => new Date(b.date) - new Date(a.date));
-  }
-
+const getAllPosts = (req, res, next) => {
   res.status(200).json({
     success: true,
     data: {
-      posts: posts
+      message: "All posts fetched successfully"
     }
   });
 };
 
-const getPostById = (req, res) => {
+const getPostById = (req, res, next) => {
   const { id } = req.params;
 
   res.status(200).json({
     success: true,
     data: {
-      postId: id
+      message: `Details for post ${id}`
+    }
+  });
+};
+
+const createPost = (req, res, next) => {
+  res.status(201).json({
+    success: true,
+    data: {
+      message: "Post created successfully"
+    }
+  });
+};
+
+const updatePost = (req, res, next) => {
+  const { id } = req.params;
+
+  res.status(200).json({
+    success: true,
+    data: {
+      message: `Post ${id} updated successfully`
+    }
+  });
+};
+
+const deletePost = (req, res, next) => {
+  const { id } = req.params;
+
+  res.status(200).json({
+    success: true,
+    data: {
+      message: `Post ${id} deleted successfully`
     }
   });
 };
 
 module.exports = {
   getAllPosts,
-  getPostById
+  getPostById,
+  createPost,
+  updatePost,
+  deletePost
 };
